@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Journals - Master Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Bengali', Arial, sans-serif;
+    background: #0f1115;
+    color: #e8e8e8;
+    line-height: 1.7;
+    padding: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: #7dd3fc;
+    border-bottom: 2px solid #7dd3fc;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: 1.2rem;
+    color: #fbbf24;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: #1a1d24;
+    border-left: 4px solid #fbbf24;
+    border-radius: 4px;
+  }
+  h3 {
+    font-size: 1.05rem;
+    color: #a5f3fc;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  p { margin-bottom: 10px; font-size: 0.98rem; }
+  .box {
+    background: #1a1d24;
+    border: 1px solid #2a2e38;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .formula {
+    background: #14202b;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-weight: 600;
+    color: #93c5fd;
+    text-align: center;
+    font-size: 1.02rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.86rem;
+    background: #1a1d24;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid #2a2e38;
+  }
+  th {
+    background: #22262f;
+    color: #fbbf24;
+  }
+  td.amount, th.amount { text-align: right; }
+  tr.total td {
+    font-weight: 700;
+    color: #86efac;
+    border-top: 2px solid #3a3f4a;
+  }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  ul, ol { margin: 8px 0 8px 20px; }
+  li { margin-bottom: 6px; font-size: 0.96rem; }
+  .tag {
+    display: inline-block;
+    background: #2a2e38;
+    color: #fbbf24;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    margin-right: 6px;
+  }
+  .note {
+    background: #2b1c14;
+    border-left: 4px solid #f97316;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 0.92rem;
+    color: #fdba74;
+  }
+  .example {
+    background: #142b1c;
+    border-left: 4px solid #22c55e;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-size: 0.92rem;
+  }
+  .toc {
+    background: #1a1d24;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+  .toc a {
+    color: #7dd3fc;
+    text-decoration: none;
+    display: block;
+    padding: 4px 0;
+    font-size: 0.92rem;
+  }
+  .divider { border: none; border-top: 1px solid #2a2e38; margin: 24px 0; }
+  code {
+    background: #22262f;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #86efac;
+    font-size: 0.9rem;
+  }
+  .je-line {
+    font-family: monospace;
+    font-size: 0.88rem;
+    background: #14202b;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 8px 0;
+    white-space: pre;
+    overflow-x: auto;
+  }
+</style>
+</head>
+<body>
+
+<h1>📗 Special Journals — Master Guide</h1>
+<p style="color:#94a3b8; margin-bottom:16px;">Cash Receipts Journal • Cash Payments Journal • Sales Journal • Purchases Journal</p>
+
+<div class="toc">
+  <a href="#sec1">১. Special Journals কী ও কেন লাগে</a>
+  <a href="#sec2">২. চারটা Special Journal এর Overview</a>
+  <a href="#sec3">৩. Sales Journal</a>
+  <a href="#sec4">৪. Purchases Journal</a>
+  <a href="#sec5">৫. Cash Receipts Journal</a>
+  <a href="#sec6">৬. Cash Payments Journal</a>
+  <a href="#sec7">৭. Posting Process (কোথায় কীভাবে যায়)</a>
+  <a href="#sec8">৮. General Journal — তখনও কী থাকে</a>
+  <a href="#sec9">৯. সাধারণ ভুল</a>
+  <a href="#sec10">১০. Practice — কোন Transaction কোন Journal এ</a>
+  <a href="#sec11">১১. Quick Cheat Sheet</a>
+</div>
+
+<h2 id="sec1">১. Special Journals কী ও কেন লাগে</h2>
+<p>যদি প্রতিটা transaction General Journal এ এক এক করে লেখা হয়, তাহলে বড় business এর জন্য এটা অনেক সময়সাপেক্ষ আর জটিল হয়ে যায়। তাই একই ধরনের বারবার ঘটা transaction গুলোকে আলাদা <strong>Special Journal</strong> এ ভাগ করে রাখা হয়।</p>
+
+<div class="box">
+<strong>সুবিধা:</strong>
+<ul>
+<li>একই কাজ বারবার লেখার (repetition) ঝামেলা কমে</li>
+<li>একাধিক ব্যক্তি একসাথে আলাদা journal এ কাজ করতে পারে</li>
+<li>Column total posting এর মাধ্যমে posting এর সংখ্যা অনেক কমে যায়</li>
+<li>Error খুঁজে বের করা সহজ হয়</li>
+</ul>
+</div>
+
+<h2 id="sec2">২. চারটা Special Journal এর Overview</h2>
+<table>
+<tr><th>Journal</th><th>কোন Transaction এখানে যায়</th></tr>
+<tr><td><strong>Sales Journal</strong></td><td>শুধু <em>credit এ (বাকিতে)</em> পণ্য বিক্রি</td></tr>
+<tr><td><strong>Purchases Journal</strong></td><td>শুধু <em>credit এ (বাকিতে)</em> পণ্য/merchandise ক্রয়</td></tr>
+<tr><td><strong>Cash Receipts Journal</strong></td><td>যেকোনো ধরনের <em>cash জমা হওয়া</em> (বিক্রি, পাওনা আদায়, বিনিয়োগ, ইত্যাদি)</td></tr>
+<tr><td><strong>Cash Payments Journal</strong></td><td>যেকোনো ধরনের <em>cash খরচ হওয়া</em> (ক্রয়, দেনা পরিশোধ, খরচ, ইত্যাদি)</td></tr>
+</table>
+
+<div class="note">মনে রাখো — Sales আর Purchases Journal এ শুধুই <strong>credit (বাকিতে) merchandise</strong> transaction যায়। Cash এ কেনা বা বেচা হলে সেটা Cash Payments/Receipts Journal এ যাবে, Sales/Purchases Journal এ না।</div>
+
+<h2 id="sec3">৩. Sales Journal</h2>
+<p>শুধুমাত্র <strong>Credit এ (On Account) পণ্য বিক্রি</strong> record করার জন্য ব্যবহৃত হয়। প্রতিটা লাইন একটা করে sale transaction।</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Date</th><th>Account Debited</th><th>Invoice No.</th><th>Post Ref</th><th class="amount">Accounts Receivable Dr. / Sales Cr.</th></tr>
+<tr><td>Jul 3</td><td>Karim Traders</td><td>101</td><td>✓</td><td class="amount">15,000</td></tr>
+<tr><td>Jul 10</td><td>Rahim & Co.</td><td>102</td><td>✓</td><td class="amount">22,000</td></tr>
+<tr class="total"><td colspan="4">Total</td><td class="amount">37,000</td></tr>
+</table>
+</div>
+
+<p><strong>এর পিছনের logic (single-column journal এর নিহিত entry):</strong></p>
+<div class="je-line">Accounts Receivable      Dr.  XXX
+    Sales                        Cr.  XXX</div>
+
+<div class="example">
+প্রতিটা row থেকে Accounts Receivable এর <strong>subsidiary ledger</strong> এ (ওই নির্দিষ্ট customer এর account এ) আলাদাভাবে post হয় প্রতিদিন। কিন্তু General Ledger এ শুধু মাস শেষে <strong>Total ($37,000)</strong> একবারে post হয় — Accounts Receivable Dr., Sales Cr.
+</div>
+
+<h2 id="sec4">৪. Purchases Journal</h2>
+<p>শুধুমাত্র <strong>Credit এ (On Account) merchandise/পণ্য ক্রয়</strong> record করার জন্য ব্যবহৃত হয়।</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Date</th><th>Account Credited</th><th>Invoice No.</th><th>Post Ref</th><th class="amount">Purchases Dr. / Accounts Payable Cr.</th></tr>
+<tr><td>Jul 5</td><td>ABC Suppliers</td><td>551</td><td>✓</td><td class="amount">18,000</td></tr>
+<tr><td>Jul 14</td><td>XYZ Wholesale</td><td>552</td><td>✓</td><td class="amount">9,500</td></tr>
+<tr class="total"><td colspan="4">Total</td><td class="amount">27,500</td></tr>
+</table>
+</div>
+
+<p><strong>এর পিছনের logic:</strong></p>
+<div class="je-line">Purchases                Dr.  XXX
+    Accounts Payable              Cr.  XXX</div>
+
+<div class="note">Sales Journal আর Purchases Journal প্রায় mirror image — একটা Receivable তৈরি করে (তুমি পাবে), আরেকটা Payable তৈরি করে (তুমি দেবে)।</div>
+
+<h2 id="sec5">৫. Cash Receipts Journal</h2>
+<p>প্রতিটা transaction যেখানে ব্যবসায় <strong>cash জমা হচ্ছে</strong>, সেটাই এখানে যায় — এটা multi-column journal, কারণ cash আসার উৎস বিভিন্ন হতে পারে।</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Date</th><th>Account Credited</th><th class="amount">Cash Dr.</th><th class="amount">Sales Discount Dr.</th><th class="amount">Accounts Receivable Cr.</th><th class="amount">Sales Cr.</th><th class="amount">Other Accounts Cr.</th></tr>
+<tr><td>Jul 2</td><td>Cash Sales</td><td class="amount">8,000</td><td class="amount"></td><td class="amount"></td><td class="amount">8,000</td><td class="amount"></td></tr>
+<tr><td>Jul 8</td><td>Karim Traders</td><td class="amount">14,700</td><td class="amount">300</td><td class="amount">15,000</td><td class="amount"></td><td class="amount"></td></tr>
+<tr><td>Jul 20</td><td>Owner's Investment</td><td class="amount">10,000</td><td class="amount"></td><td class="amount"></td><td class="amount"></td><td class="amount">10,000</td></tr>
+<tr class="total"><td colspan="2">Total</td><td class="amount">32,700</td><td class="amount">300</td><td class="amount">15,000</td><td class="amount">8,000</td><td class="amount">10,000</td></tr>
+</table>
+</div>
+
+<p><strong>যে ধরনের transaction এখানে আসে:</strong></p>
+<ul>
+<li>Cash Sales (সরাসরি নগদে বিক্রি)</li>
+<li>Customer এর কাছ থেকে পাওনা আদায় (Collection from Accounts Receivable) — মাঝে মাঝে Discount সহ</li>
+<li>Owner এর নতুন Investment</li>
+<li>Bank থেকে Loan নেওয়া</li>
+<li>Interest Revenue পাওয়া</li>
+</ul>
+
+<div class="note">"Other Accounts" column ব্যবহার হয় যখন transaction টা এমন কোনো account এর সাথে জড়িত যেটার জন্য আলাদা column নেই (যেমন Owner's Capital, Notes Payable, Interest Revenue)। Total posting এই column থেকে হয় না — প্রতিটা row আলাদাভাবে General Ledger এ post হয়।</div>
+
+<h2 id="sec6">৬. Cash Payments Journal</h2>
+<p>প্রতিটা transaction যেখানে <strong>cash খরচ হচ্ছে</strong>, সেটাই এখানে যায়।</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>Date</th><th>Account Debited</th><th>Ck. No.</th><th class="amount">Accounts Payable Dr.</th><th class="amount">Other Accounts Dr.</th><th class="amount">Purchase Discount Cr.</th><th class="amount">Cash Cr.</th></tr>
+<tr><td>Jul 6</td><td>ABC Suppliers</td><td>201</td><td class="amount">18,000</td><td class="amount"></td><td class="amount">360</td><td class="amount">17,640</td></tr>
+<tr><td>Jul 15</td><td>Rent Expense</td><td>202</td><td class="amount"></td><td class="amount">6,000</td><td class="amount"></td><td class="amount">6,000</td></tr>
+<tr><td>Jul 25</td><td>Salaries Expense</td><td>203</td><td class="amount"></td><td class="amount">9,000</td><td class="amount"></td><td class="amount">9,000</td></tr>
+<tr class="total"><td colspan="3">Total</td><td class="amount">18,000</td><td class="amount">15,000</td><td class="amount">360</td><td class="amount">32,640</td></tr>
+</table>
+</div>
+
+<p><strong>যে ধরনের transaction এখানে আসে:</strong></p>
+<ul>
+<li>Supplier কে দেনা পরিশোধ (Payment on Accounts Payable) — মাঝে মাঝে Discount সহ</li>
+<li>Rent, Salaries, Utilities ইত্যাদি সরাসরি নগদে খরচ</li>
+<li>Cash Purchases (সরাসরি নগদে ক্রয়)</li>
+<li>Owner এর Drawings</li>
+</ul>
+
+<div class="example">
+Cash Receipts আর Cash Payments Journal দুইটাই সবসময় <strong>Cash column</strong> রাখে — একটাতে Cash বাড়ে (Debit), আরেকটাতে Cash কমে (Credit)। মাস শেষে এই column এর Total সরাসরি Cash account এ post হয়ে যায়।
+</div>
+
+<h2 id="sec7">৭. Posting Process (কোথায় কীভাবে যায়)</h2>
+
+<table>
+<tr><th>কী Post হয়</th><th>কোথায় Post হয়</th><th>কখন</th></tr>
+<tr><td>প্রতিটা individual customer/supplier এর নাম</td><td>Subsidiary Ledger (AR বা AP)</td><td>প্রতিদিন / সাথে সাথে</td></tr>
+<tr><td>Column এর Total (যেমন Cash, Sales, AR, AP)</td><td>General Ledger</td><td>Period শেষে (মাস শেষে) একবারে</td></tr>
+<tr><td>"Other Accounts" column এর প্রতিটা আলাদা item</td><td>General Ledger</td><td>প্রতিদিন / সাথে সাথে (individually)</td></tr>
+</table>
+
+<div class="note">এইটাই special journal এর মূল সুবিধা — একই account (যেমন Cash বা Sales) এর জন্য বারবার post না করে, মাস শেষে একবারে Total posting করলেই চলে। শুধু individual customer/supplier balance আর "Other Accounts" প্রতিদিন আলাদা post করতে হয়।</div>
+
+<h2 id="sec8">৮. General Journal — তখনও কী থাকে</h2>
+<p>Special Journals থাকলেও কিছু transaction এখনও <strong>General Journal</strong> এ record হয়, কারণ সেগুলো special journal এর কোনো category তে পড়ে না।</p>
+<ul>
+<li>Adjusting Entries</li>
+<li>Closing Entries</li>
+<li>Reversing Entries</li>
+<li>Sales/Purchase Returns and Allowances</li>
+<li>যেকোনো অস্বাভাবিক বা non-routine transaction</li>
+</ul>
+
+<h2 id="sec9">৯. সাধারণ ভুল যা এড়াতে হবে</h2>
+<ul>
+<li>❌ Cash Sales কে Sales Journal এ বসিয়ে ফেলা — Cash Sales সবসময় Cash Receipts Journal এ যাবে, কারণ Sales Journal শুধু credit sale এর জন্য।</li>
+<li>❌ Cash Purchase কে Purchases Journal এ বসানো — একই কারণে, এটা Cash Payments Journal এ যাবে।</li>
+<li>❌ Return/Allowance কে Sales বা Purchases Journal এ ঢুকিয়ে ফেলা — এগুলো সাধারণত General Journal এ যায়।</li>
+<li>❌ "Other Accounts" column এর item গুলো individually post না করে শুধু total posting করে ফেলা।</li>
+<li>❌ Subsidiary ledger এ post করতে ভুলে যাওয়া — General Ledger এর Total posting আলাদা, individual customer/supplier posting আলাদা।</li>
+</ul>
+
+<h2 id="sec10">১০. Practice — কোন Transaction কোন Journal এ যাবে বলো</h2>
+<div class="box">
+<ol>
+<li>Sold merchandise to Karim on account, $5,000</li>
+<li>Purchased merchandise for cash, $3,000</li>
+<li>Received cash from a customer for previous credit sale, $2,000</li>
+<li>Purchased merchandise on account from a supplier, $7,500</li>
+<li>Paid monthly rent in cash, $4,000</li>
+<li>Owner invested additional cash, $10,000</li>
+</ol>
+<p><strong>উত্তর মেলাও:</strong></p>
+<p>১. Sales Journal &nbsp;|&nbsp; ২. Cash Payments Journal &nbsp;|&nbsp; ৩. Cash Receipts Journal &nbsp;|&nbsp; ৪. Purchases Journal &nbsp;|&nbsp; ৫. Cash Payments Journal &nbsp;|&nbsp; ৬. Cash Receipts Journal</p>
+</div>
+
+<h2 id="sec11">১১. Quick Cheat Sheet</h2>
+<div class="formula">
+Sales Journal → শুধু Credit Sale<br><br>
+Purchases Journal → শুধু Credit Purchase<br><br>
+Cash Receipts Journal → যেকোনো Cash আসা<br><br>
+Cash Payments Journal → যেকোনো Cash যাওয়া<br><br>
+Column Total → General Ledger (মাস শেষে)<br>
+Individual Name → Subsidiary Ledger (প্রতিদিন)
+</div>
+
+<div class="box">
+<strong>মনে রাখার Trick:</strong> <code>SPCC</code> — <strong>S</strong>ales (credit sale only) → <strong>P</strong>urchases (credit purchase only) → <strong>C</strong>ash Receipts (cash in) → <strong>C</strong>ash Payments (cash out)
+</div>
+
+<hr class="divider">
+<p style="text-align:center; color:#666; font-size:0.85rem;">Special Journals Master Guide • BBA 1st Year</p>
+
+</body>
+</html>
